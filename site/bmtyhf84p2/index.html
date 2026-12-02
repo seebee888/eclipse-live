@@ -510,10 +510,13 @@ html, body { overflow-x: clip; }
 @media (max-width: 640px) { .ages span { font-size: 11px; } .ages { gap: 6px; } .src li { grid-template-columns: 78px minmax(0, 1fr) 40px; } .big2 b { font-size: 38px; } }
 @media (max-width: 900px) { .watch { grid-template-columns: 1fr; } .ph.withpic { padding-right: 96px; } .pic { width: 76px; } }
 .pst .go { width: 60px !important; height: 60px !important; margin: -30px 0 0 -30px !important; filter: drop-shadow(0 10px 18px rgba(64,32,135,.45)); }
-/* case study: top clips carry no link or image, so no play button, just the platform mark */
+/* sample: top clips carry no link or image, so no play button, just the platform mark */
 .pst.noimg .go { display: none !important; }
 .pst.noimg .pf { transform: scale(2.2); transform-origin: center; left: 50% !important; top: 50% !important; margin: -12px 0 0 -12px; }
 .t10:not([href]) { cursor: default; }
+.facts .dot { background: #f2c230; }
+.facts .dot::after { border-color: #f2c230; }
+#sync-l, #sync-l + .sep, #sync .sep.long { display: none; }
 .ttl span { display: none; }
 .ages { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
 .show .for { display: block; margin-top: 6px; font-size: .78em; color: var(--muted); }
@@ -723,11 +726,7 @@ function strip(L) {
 
 // ---------- render ----------
 function status(s) {
-  const climbing = (s.kpis.views24h || 0) > 0;
-  if (s.campaign.status === 'live') return { chip: 'Campaign live', on: true };
-  if (s.campaign.status === 'budget_complete') return { chip: climbing ? 'Budget complete, views still climbing' : 'Budget complete', on: climbing };
-  if (s.campaign.status === 'paused') return { chip: climbing ? 'Paused, views still climbing' : 'Paused', on: climbing };
-  return { chip: 'Campaign wrapped', on: false };
+  return { chip: 'Sample dashboard', on: true };
 }
 // the newest clip, only while it's news
 const fresh = c => c && Date.now() - Date.parse(c.at) < 2 * DAY ? c : null;
@@ -869,11 +868,11 @@ function render(s) {
   <header class="bar" id="bar"><div class="bar-in">
     <div class="brand" role="img" aria-label="Eclipse">${BRAND}</div>
     <div class="ttl" aria-hidden="true"><b>${esc(c.talent)}</b><span>${esc(c.title)}</span></div>
-    <div class="sync" id="sync" title="A fixed snapshot of a live campaign, anonymized for this case study.">
+    <div class="sync" id="sync" title="A fixed snapshot, anonymized for this sample.">
       <svg viewBox="0 0 22 22" aria-hidden="true"><circle class="trk" cx="11" cy="11" r="8"/><circle class="prg" id="prg" cx="11" cy="11" r="8" stroke-dasharray="50.3" stroke-dashoffset="50.3"/></svg>
       <b id="sync-l">Live</b><span class="sep"></span>
       <span class="long">As of ${esc(day(s.dataAsOf))}</span><span class="sep long"></span>
-      <span>Real campaign data<time id="next"></time></span>
+      <span hidden><time id="next"></time></span>
     </div>
   </div></header>
 
@@ -902,7 +901,7 @@ function render(s) {
     <section class="stats" aria-label="Campaign numbers">${stats(s)}</section>
 
     ${top.length ? `<section class="sec">
-      <div class="sh"><div><h2>Top ${top.length} clips</h2><p class="note">By views. Links and creators are withheld for this case study</p></div>
+      <div class="sh"><div><h2>Top ${top.length} clips</h2><p class="note">By views. Links and creators are withheld in this sample</p></div>
         <div class="navs" id="navs" hidden><button type="button" data-dir="-1" aria-label="Previous clips">${SVG.left}</button><button type="button" data-dir="1" aria-label="More clips">${SVG.right}</button></div></div>
       <div class="rail" id="rail">${top.map((t, i) => {
         const href = safeUrl(t.url, 'post'), th = safeUrl(t.th);
