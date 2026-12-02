@@ -514,6 +514,7 @@ html, body { overflow-x: clip; }
 .pst.noimg .go { display: none !important; }
 .pst.noimg .pf { transform: scale(2.2); transform-origin: center; left: 50% !important; top: 50% !important; margin: -12px 0 0 -12px; }
 .t10:not([href]) { cursor: default; }
+.ttl span { display: none; }
 .ages { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
 .show .for { display: block; margin-top: 6px; font-size: .78em; color: var(--muted); }
 .wring { display: flex; align-items: center; gap: 22px; padding: 18px 24px 4px; }
@@ -770,7 +771,7 @@ function stats(s) {
     'Across paid clips, from the platforms’ own like, comment and share counts.'));
   const perDay = (s.clipsPerDay || []).map(x => x.n), newest = fresh(s.latest?.[0]);
   out.push(stat('clips', 'Clips posted', k.clips, '',
-    `By ${commas(k.creators)} creators${newest ? ` · newest <span data-ago="${esc(newest.at)}">${ago(newest.at)}</span>` : k.clips24h ? ` · ${commas(k.clips24h)} today` : ''}`,
+    `Across ${commas(s.clipsPerDay?.length || 0)} days, about ${commas(Math.round(k.clips / Math.max(1, s.clipsPerDay?.length || 1)))} a day`,
     strip(s.latest) || (perDay.length > 2 ? sparkBars(perDay) : ''), 'Every clip creators posted to the campaign. The bars are clips per day.'));
   return out.join('');
 }
@@ -1126,7 +1127,7 @@ function tick(force) {
   prg?.style.setProperty('stroke-dashoffset', String(50.3 * (1 - Math.min(1, age / SYNC_EVERY))));
   document.getElementById('sync')?.classList.toggle('stale', stale);
   const lab = document.getElementById('sync-l');
-  if (lab) lab.textContent = 'Case study';
+  if (lab) lab.textContent = 'Sample';
   if (next) next.textContent = '';
   if (force || now - AGO_AT > 10e3) {
     AGO_AT = now;
